@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBAI Day 6 - SOP & Advanced Flow Management Systems</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            padding: 50px 20px;
+        }
+        
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 200px;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        
+        .hero-badge {
+            background-color: rgba(220, 38, 38, 0.1);
+            color: #dc2626;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+        
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+        
+        .hero h1 .red-text {
+            color: #dc2626;
+        }
+        
+        .hero-subtitle {
+            font-size: 16px;
+            color: #999;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .quote-box {
+            border-left: 4px solid #dc2626;
+            padding: 16px;
+            background-color: #2a2a2a;
+            border-radius: 4px;
+        }
+        
+        .quote-box p {
+            font-style: italic;
+            color: #ccc;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .quote-attribution {
+            color: #dc2626;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        /* Info Cards */
+        .info-card {
+            background-color: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .info-card-label {
+            color: #dc2626;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-card-value {
+            font-size: 36px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+        
+        .info-card-sub {
+            font-size: 11px;
+            color: #999;
+            text-transform: uppercase;
+        }
+        
+        /* Navigation Tabs */
+        .nav-bar {
+            background-color: #ffffff;
+            border-bottom: 3px solid #dc2626;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+            padding: 0 20px;
+        }
+        
+        .nav-button {
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 16px 0;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-button:hover {
+            color: #dc2626;
+        }
+        
+        .nav-button.active {
+            color: #dc2626;
+            border-bottom-color: #dc2626;
+        }
+        
+        /* Content Section */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .tab-section {
+            display: none;
+        }
+        
+        .tab-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section-badge {
+            color: #dc2626;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        
+        .section h2 {
+            font-size: 32px;
+            font-weight: 900;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+        
+        .section h2 .red-text {
+            color: #dc2626;
+        }
+        
+        .section-description {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        /* Card Grids */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 24px;
+            transition: all 0.2s;
+        }
+        
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        
+        .card p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .card.blue {
+            background-color: #eff6ff;
+            border-left: 4px solid #2563eb;
+        }
+        
+        .card.red {
+            background-color: #fef2f2;
+            border-left: 4px solid #dc2626;
+        }
+        
+        .card.green {
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+        }
+        
+        /* TOC Steps */
+        .toc-container {
+            margin-bottom: 30px;
+        }
+        
+        .toc-step {
+            background-color: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 24px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        
+        .toc-step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: #ffffff;
+            border: 3px solid #2563eb;
+            border-radius: 50%;
+            font-weight: 900;
+            color: #2563eb;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .toc-step-content h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+        
+        .toc-step-content p {
+            font-size: 14px;
+            color: #555;
+        }
+        
+        /* Highlight Box */
+        .highlight-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 24px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        
+        .highlight-box h4 {
+            color: #166534;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        
+        .highlight-box ul {
+            list-style: none;
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .highlight-box li {
+            margin-bottom: 8px;
+            padding-left: 0;
+        }
+        
+        .highlight-box strong {
+            color: #1a1a1a;
+        }
+        
+        /* Details */
+        .faq-item {
+            background-color: #f9f9f9;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        
+        .faq-summary {
+            padding: 16px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #1a1a1a;
+            font-size: 14px;
+            text-transform: uppercase;
+            user-select: none;
+        }
+        
+        .faq-summary:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .faq-arrow {
+            display: inline-block;
+            transition: transform 0.2s;
+            color: #dc2626;
+        }
+        
+        .faq-item.open .faq-arrow {
+            transform: rotate(180deg);
+        }
+        
+        .faq-content {
+            display: none;
+            padding: 16px;
+            padding-top: 0;
+            color: #555;
+            font-size: 14px;
+            border-top: 1px solid #e5e5e5;
+        }
+        
+        .faq-item.open .faq-content {
+            display: block;
+        }
+        
+        /* Sessions Section */
+        .sessions-section {
+            background-color: #f9f9f9;
+            padding: 50px 20px;
+            margin-top: 50px;
+        }
+        
+        .sessions-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .sessions-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 900;
+            color: #1a1a1a;
+            margin-bottom: 40px;
+        }
+        
+        .sessions-title .red-text {
+            color: #dc2626;
+        }
+        
+        .session-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .session-info h3 {
+            font-size: 18px;
+            font-weight: 900;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+        
+        .session-label {
+            color: #dc2626;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        
+        .session-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+        
+        .session-code {
+            background-color: #fef2f2;
+            color: #dc2626;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 11px;
+            display: inline-block;
+            margin-top: 8px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #dc2626;
+            color: #ffffff;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background-color 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #b91c1c;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #1a1a1a;
+            color: #999;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 12px;
+            border-top: 1px solid #333;
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+        }
+        
+        .footer strong {
+            color: #ffffff;
+        }
+        
+        .footer a {
+            color: #dc2626;
+            text-decoration: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .section h2 {
+                font-size: 24px;
+            }
+            
+            .nav-container {
+                gap: 16px;
+            }
+            
+            .nav-button {
+                font-size: 11px;
+                padding: 12px 0;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .session-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+                margin-top: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-container">
+            <div>
+                <div class="hero-badge">🏗️ ADVANCED CONCEPTS • PILLAR 3</div>
+                <h1>SOP &<br><span class="red-text">ADVANCED FLOW</span><br>MANAGEMENT</h1>
+                <p class="hero-subtitle">From Order Tracking to Enterprise Automation • Real-Time Dashboards • Multi-Location Control • Team Accountability</p>
+                
+                <div class="quote-box">
+                    <p>"Businesses don't fail from lack of effort—they fail from lack of structured visibility. Hard work won't save a blind business."</p>
+                    <div class="quote-attribution">— Sanjeev Jain, Founder</div>
+                </div>
+            </div>
+            
+            <div>
+                <div class="info-card">
+                    <div class="info-card-label">Date</div>
+                    <div class="info-card-value">19 MAR</div>
+                    <div class="info-card-sub">Hybrid - Upcoming</div>
+                </div>
+                
+                <div class="info-card" style="margin-top: 20px;">
+                    <div class="info-card-label">Attendees</div>
+                    <div class="info-card-value">200+</div>
+                    <div class="info-card-sub">Participants</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="nav-bar">
+        <div class="nav-container">
+            <button class="nav-button active" onclick="switchTab('why')">Why Process</button>
+            <button class="nav-button" onclick="switchTab('concepts')">Key Concepts</button>
+            <button class="nav-button" onclick="switchTab('sharing')">Sharing</button>
+            <button class="nav-button" onclick="switchTab('faq')">FAQ</button>
+        </div>
+    </div>
+    
+    <!-- Content -->
+    <div class="content">
+        <!-- Why Process Tab -->
+        <div id="why" class="tab-section active">
+            <div class="section">
+                <div class="section-badge">The Foundation</div>
+                <h2>Why <span class="red-text">PROCESS</span> Matters</h2>
+                <p class="section-description">Three critical reasons why structure transforms a business from juggled to scalable machine.</p>
+                
+                <div class="card-grid">
+                    <div class="card blue">
+                        <h3>⚙️ Scalability</h3>
+                        <p>Process enables consistent execution. Scale from single location to 65+ outlets. System handles growth automatically.</p>
+                    </div>
+                    
+                    <div class="card green">
+                        <h3>📈 Improvement</h3>
+                        <p>You can't improve what you don't define. Real-time dashboards show exactly where delays happen. Fix systematically.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>⚡ Automation</h3>
+                        <p>Clear process = easy automation. Once defined, repetitive work delegates to machines — saving time, reducing mistakes, boosting productivity.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Unseen Costs of <span class="red-text">NO PROCESS</span></h2>
+                <p class="section-description">What happens when you skip process definition.</p>
+                
+                <div class="card-grid">
+                    <div class="card red">
+                        <h3>📍 Owner Dependency</h3>
+                        <p>No process = everything depends on owner decisions. Every new order, every decision bottlenecks at the top. No growth without founder.</p>
+                    </div>
+                    
+                    <div class="card red">
+                        <h3>🤐 Staff Paralysis</h3>
+                        <p>Staff can't make decisions without approval. No ownership, no initiative, no growth. Team becomes mechanical, not thinking.</p>
+                    </div>
+                    
+                    <div class="card red">
+                        <h3>📉 Quality Erosion</h3>
+                        <p>Without defined standards, quality slowly degrades. Problems hide until customers complain. Reputation damage happens too late.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Key Concepts Tab -->
+        <div id="concepts" class="tab-section">
+            <div class="section">
+                <div class="section-badge">FMS Fundamentals</div>
+                <h2><span class="red-text">CORE ARCHITECTURE</span></h2>
+                <p class="section-description">Six foundational building blocks that power Flow Management System.</p>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Flow Creation</h3>
+                        <p>Create flows manually, with AI, or import from Google Sheets. 3 methods to build your process tracking system.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>One-Time Config</h3>
+                        <p>Dashboard setup is done once. Then it runs automatically with live updates and real-time alerts.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Validation System</h3>
+                        <p>Dead-end errors mean missing logical steps. Fix by adding more stages or conditions to complete the flow.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Real-Time Tracking</h3>
+                        <p>Dashboard shows live data as entries are added. No manual updates needed, no delays in information.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Instant Alerts</h3>
+                        <p>Email & WhatsApp notifications trigger when tasks are delayed or action is needed from someone.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Multiple Flows</h3>
+                        <p>Create separate independent flows for different processes in your business. Each tracked separately.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-badge">Process Foundation</div>
+                <h2>Theory of <span class="red-text">CONSTRAINTS (TOC)</span></h2>
+                <p class="section-description">Dr. Eliyahu Goldratt's 5-step methodology to identify and eliminate business bottlenecks.</p>
+                
+                <div class="toc-container">
+                    <div class="toc-step">
+                        <div class="toc-step-number">1</div>
+                        <div class="toc-step-content">
+                            <h3>Identify</h3>
+                            <p>Find your single biggest bottleneck</p>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-step">
+                        <div class="toc-step-number">2</div>
+                        <div class="toc-step-content">
+                            <h3>Exploit</h3>
+                            <p>Maximize output from constraint</p>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-step">
+                        <div class="toc-step-number">3</div>
+                        <div class="toc-step-content">
+                            <h3>Subordinate</h3>
+                            <p>Align everything to constraint</p>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-step">
+                        <div class="toc-step-number">4</div>
+                        <div class="toc-step-content">
+                            <h3>Elevate</h3>
+                            <p>Increase constraint capacity</p>
+                        </div>
+                    </div>
+                    
+                    <div class="toc-step">
+                        <div class="toc-step-number">5</div>
+                        <div class="toc-step-content">
+                            <h3>Repeat</h3>
+                            <p>Find next bottleneck, loop again</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-badge">Warning Signs</div>
+                <h2>6 Symptoms of <span class="red-text">BROKEN FLOW</span></h2>
+                <p class="section-description">If you see these, your business process needs immediate restructuring.</p>
+                
+                <div class="card-grid">
+                    <div class="card red">
+                        <h3>Frequent Mistakes</h3>
+                        <p>Without clear workflow, same errors repeat. No standardization means quality varies wildly.</p>
+                    </div>
+                    
+                    <div class="card red">
+                        <h3>Owner is Bottleneck</h3>
+                        <p>Every decision goes to founder. Team can't move without approval. Business can't scale.</p>
+                    </div>
+                    
+                    <div class="card red">
+                        <h3>Team Miscommunication</h3>
+                        <p>Departments don't talk. Different departments have different priorities. Orders fall through cracks.</p>
+                    </div>
+                    
+                    <div class="card red">
+                        <h3>Unpredictable Performance</h3>
+                        <p>Some days good, some days bad. No consistency. Can't promise delivery timelines to customers.</p>
+                    </div>
+                    
+                    <div class="card red">
+                        <h3>Wasted Effectivity</h3>
+                        <p>Team is busy but not productive. Manual handoffs, waiting for approvals, rework.</p>
+                    </div>
+                    
+                    <div class="card red">
+                        <h3>Angry Customers</h3>
+                        <p>No visibility into order status. Customers complain about surprises. Orders get delayed without warning.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sharing Tab -->
+        <div id="sharing" class="tab-section">
+            <div class="section">
+                <div class="section-badge">Real Implementation</div>
+                <h2><span class="red-text">Chavan Motors</span>: How They Scaled to 65 Outlets</h2>
+                <p class="section-description">
+                    <strong>Founder: <span style="color: #dc2626;">Ghanshyam Chavan</span></strong> | <strong>Tech Lead: <span style="color: #dc2626;">Dhiraj Shah</span></strong>
+                </p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                    <div class="highlight-box" style="background-color: #eff6ff; border-left-color: #2563eb; padding: 20px;">
+                        <h4 style="color: #1565c0;">📊 Business Scale</h4>
+                        <ul>
+                            <li>• <strong>65+ outlets</strong> across Maharashtra & Karnataka</li>
+                            <li>• <strong>5 brands:</strong> Maruti Suzuki, Tata, Aether, Hero, Royal Enfield</li>
+                            <li>• <strong>1200+ employees</strong> across locations</li>
+                            <li>• <strong>Multiple OEM systems</strong> to manage</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="highlight-box" style="background-color: #fef2f2; border-left-color: #dc2626;">
+                        <h4 style="color: #dc2626;">❌ Pain Points</h4>
+                        <ul>
+                            <li>• Different dealer management systems per brand</li>
+                            <li>• Manual coordination between departments</li>
+                            <li>• Excel sheets for tracking</li>
+                            <li>• No centralized visibility across locations</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>✓ FMS Solution Implemented</h4>
+                    <p><strong>Employee Management:</strong> Attendance tracking • Leave management • HR policies automation • Two-way communication</p>
+                    <p style="margin-top: 10px;"><strong>Operations Control:</strong> Fuel requisition flow • Automated coupon generation • HR ticketing system • Real-time approvals</p>
+                    <p style="margin-top: 10px;"><strong>Customer Journey:</strong> Booking to delivery flow • Automated documents • WhatsApp delivery • Complete audit trail</p>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>⚡ Impact & Results</h4>
+                    <p><strong>Paperless Operations:</strong> All documentation sent via WhatsApp</p>
+                    <p style="margin-top: 8px;"><strong>Reduced Pendencies:</strong> No task slips through - immediate intervention</p>
+                    <p style="margin-top: 8px;"><strong>Centralized Control:</strong> All 65 outlets managed from HQ dashboard</p>
+                    <p style="margin-top: 8px;"><strong>Connected Teams:</strong> Finance, CRM, Sales, HR on one platform</p>
+                    <p style="margin-top: 8px;"><strong>Customer Confidence:</strong> Complete documentation visibility</p>
+                    <p style="margin-top: 8px;"><strong>Real-Time Visibility:</strong> Employees, customers, OEMs see live information</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FAQ Tab -->
+        <div id="faq" class="tab-section">
+            <div class="section">
+                <div class="section-badge">Common Questions</div>
+                <h2><span class="red-text">FAQ</span> from Class</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-summary">
+                        <span>Do I need to enter data every time or can it auto-populate?</span>
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        You configure once, then data auto-syncs or requires minimal manual entry at key touchpoints. Email & WhatsApp integrations can auto-notify at each stage.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-summary">
+                        <span>Can multiple flows be created for different departments?</span>
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        Yes, you can create multiple independent flows. Each flow tracks its own process separately, giving different teams their own workflow.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-summary">
+                        <span>How does the validation system work?</span>
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        Flow validation checks that all required information is captured. If you hit a dead-end error, it means you're missing a logical step—add more stages or conditions.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-summary">
+                        <span>What if my business process is unique?</span>
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        FMS works for any repeatable process with defined stages. If each project is completely unique, you might need a customized approach or template system.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-summary">
+                        <span>Can I edit flows after they're created?</span>
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        Yes, you can modify flows. However, be cautious with live data—revisit and test changes carefully before deploying to production.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-summary">
+                        <span>How does team accountability work in practice?</span>
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-content">
+                        Daily/weekly meetings with dashboard reviews, KRA/KPI tracking, and task visibility across departments creates natural accountability.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sessions Section -->
+    <div class="sessions-section">
+        <div class="sessions-container">
+            <h2 class="sessions-title">Next <span class="red-text">SESSIONS</span></h2>
+            
+            <div class="session-card">
+                <div class="session-info">
+                    <div class="session-label">🎓 THIS THURSDAY</div>
+                    <h3>Create your Own Apps</h3>
+                    <div class="session-details">📅 19 March 2026 (Thursday)</div>
+                    <div class="session-details">🌐 Hybrid - Online & Offline</div>
+                </div>
+                <a href="https://cbxit.in/mbaireg" class="btn">Register →</a>
+            </div>
+            
+            <div class="session-card">
+                <div class="session-info">
+                    <div class="session-label">🎓 UPCOMING SESSIONS</div>
+                    <h3>Tech Alumni 36</h3>
+                    <div class="session-details">📅 20 March 2026 (Friday)</div>
+                    <div class="session-details">📍 Physical - Radisson, Delhi</div>
+                </div>
+                <a href="https://cbxit.in/taguest" class="btn">Register →</a>
+            </div>
+            
+            <div class="session-card">
+                <div class="session-info">
+                    <div class="session-label">💼 BUILDING SKILLS</div>
+                    <h3>Profitable to Investible</h3>
+                    <div class="session-details">📅 21 March 2026 (Saturday)</div>
+                    <div class="session-details">📍 Physical - Welcomhotel, Delhi</div>
+                    <div class="session-details">
+                        Use Code: <span class="session-code">SJ500</span>
+                    </div>
+                </div>
+                <a href="https://cbxit.in/psi" class="btn">Register →</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <p><strong>MBAI - Master of Business with AI</strong></p>
+        <p>Transform your business in 9 days with practical AI implementation</p>
+        <p style="margin-top: 15px;">
+            <a href="https://cbxit.in/mbaireg">Register</a> • 
+            <a href="https://ceoitbox.com">Website</a> • 
+            <a href="mailto:support@ceoitbox.com">support@ceoitbox.com</a>
+        </p>
+    </div>
+    
+    <script>
+        function switchTab(tabName) {
+            // Hide all tab sections
+            const sections = document.querySelectorAll('.tab-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+        
+        // FAQ Toggle Functionality
+        document.querySelectorAll('.faq-summary').forEach(summary => {
+            summary.addEventListener('click', function() {
+                const faqItem = this.parentElement;
+                faqItem.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>
